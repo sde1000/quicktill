@@ -1,3 +1,23 @@
+quicktill (27.0) stable; urgency=low
+
+  * New release 27.0
+
+  * Prepare for release 27
+
+  * Add "archived" flag to Departments
+
+  * Stocklines are now unique by (name, location) instead of solely name
+
+  * Remove redundant "global" and "nonlocal" declarations
+
+  * Install a more recent sqlalchemy for CI runs
+
+  * Prevent multiple open sessions existing at once
+
+  * Session starttime is now a database server_default
+
+ -- Stephen Early <steve@assorted.org.uk>  Fri, 27 Nov 2026 12:58:18 +0000
+
 quicktill (26.16) stable; urgency=low
 
   * New release 26.16
