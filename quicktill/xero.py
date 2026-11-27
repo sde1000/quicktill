@@ -289,7 +289,6 @@ class XeroIntegration:
             pass
 
         def token_updater(token):
-            nonlocal self
             self.secrets.store('token', json.dumps(token),
                                create=True)
 

@@ -19,7 +19,6 @@ all = {}
 class BaseModifier:
     """The base modifier.  Not compatible with anything."""
     def __init__(self, name):
-        global all
         self.name = name
         all[name] = self
 
@@ -74,7 +73,6 @@ class modify(ui.listpopup):
     def __init__(self, name):
         # If the modifier does not exist, create it so that its
         # keyboard bindings can be deleted.
-        global all
         if name not in all:
             BadModifier(name=name)
         mod = all[name]
