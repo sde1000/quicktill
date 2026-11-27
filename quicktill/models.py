@@ -1235,6 +1235,11 @@ class Department(Base, Logged):
     maxabv = Column(abv, CheckConstraint("maxabv >= 0.0"),
                     nullable=True, doc="Maximum ABV of "
                     "stock types in this department")
+    archived = Column(
+        Boolean, server_default=literal(False), nullable=False,
+        doc='When a department is archived, it no longer shows up in '
+        'menus for creating stock types, price lookups, transaction lines, '
+        'etc.')
     sales_account = Column(
         String(), nullable=False, server_default='',
         doc="Name of account in accounting system for sales")

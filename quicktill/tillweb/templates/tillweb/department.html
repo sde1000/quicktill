@@ -4,7 +4,9 @@
 {% block title %}{{till}} — {{department.description}}{% endblock %}
 
 {% block tillcontent %}
-
+{% if department.archived %}
+<div class="alert alert-warning">This department has been archived.</div>
+{% endif %}
 <table class="table table-sm w-auto mb-2">
   <tr><th scope="row">Number:</th><td>{{department.id}}</td></tr>
   <tr><th scope="row">Description:</th><td>{{department.description}}</td></tr>
@@ -54,6 +56,7 @@
 <button class="btn btn-secondary mb-2" type="button" data-bs-toggle="modal" data-bs-target="#changeModal">
   Change details
 </button>
+<button class="btn btn-{% if department.archived %}secondary{% else %}danger{% endif %} me-2 mb-2" type="button" data-bs-toggle="modal" data-bs-target="#archiveModal">{% if department.archived %}Restore{% else %}Archive{% endif %} department</button>
 
 {% modal "changeModal" dialog_class="modal-lg" title="Edit department" %}
 <form id="changeForm" action="" method="post">{% csrf_token %}
@@ -74,6 +77,34 @@
     <button class="btn btn-primary" type="submit" name="submit_update">
       Update department details
     </button>
+  </div>
+</form>
+{% endmodal %}
+
+{% modal "archiveModal" title=department.archived|yesno:"Restore department,Archive department" %}
+<form action="" method="post">{% csrf_token %}
+  <div class="modal-body">
+    {% if department.archived %}
+    <p>When you restore a department, it is available again for use.</p>
+    {% else %}
+    <p>When you archive a department, it is no longer available for
+      new transaction lines to be created.</p>
+    <p>Existing transaction lines in this department are unaffected.</p>
+    {% endif %}
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+      Cancel
+    </button>
+    {% if department.archived %}
+    <button class="btn btn-primary" type="submit" name="submit_restore">
+      Restore department
+    </button>
+    {% else %}
+    <button class="btn btn-danger" type="submit" name="submit_archive">
+      Archive department
+    </button>
+    {% endif %}
   </div>
 </form>
 {% endmodal %}

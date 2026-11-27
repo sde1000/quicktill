@@ -8,6 +8,11 @@ What's new:
 
  * Stock lines are now unique by (name, location) instead of solely by name.
 
+ * Departments can be marked as "archived"; in this state they will no
+   longer show up in the menu when creating a custom transaction
+   line. (In the future they may be also removed from the menu when
+   creating new stock types, price lookups, etc. as well.)
+
 To upgrade the database:
 
  - run psql and give the following commands to the database:
@@ -30,6 +35,9 @@ ALTER TABLE stocklines
 
 ALTER TABLE stocklines
 	ADD CONSTRAINT avoid_stockline_ui_ambiguity UNIQUE (name, location);
+
+ALTER TABLE departments
+	ADD COLUMN archived boolean DEFAULT false NOT NULL;
 
 COMMIT;
 ```

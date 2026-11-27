@@ -2371,6 +2371,20 @@ def department(request, info, departmentid):
         else:
             form = DepartmentForm(initial=initial)
 
+        if request.method == 'POST' and (
+                'submit_archive' in request.POST
+                or 'submit_restore' in request.POST):
+            if 'submit_archive' in request.POST:
+                user.log(
+                    f'Archived department {d.logref}"')
+                d.archived = True
+            else:
+                user.log(
+                    f"Restored department {d.logref}")
+                d.archived = False
+            td.s.commit()
+            return HttpResponseRedirect(d.get_absolute_url())
+
         # Can we delete this department? There must be no translines,
         # no PLUs, no stocklines, no stocktypes referencing it. Let's
         # consider adding this feature in the future.

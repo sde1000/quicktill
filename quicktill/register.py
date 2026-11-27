@@ -507,7 +507,8 @@ class addtransline(user.permission_checked, ui.dismisspopup):
         self.win.drawstr(3, 2, 13, "Description: ", align=">")
         self.deptfield = ui.modellistfield(
             2, 15, 20, Department,
-            lambda q: q.order_by(Department.id),
+            lambda q: q.filter(Department.archived == False)
+            .order_by(Department.id),
             d=lambda x: x.description,
             keymap={
                 keyboard.K_CLEAR: (self.dismiss, None)})
