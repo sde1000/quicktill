@@ -1617,7 +1617,7 @@ class StockLine(Base, Logged):
     __tablename__ = 'stocklines'
     id = Column('stocklineid', Integer, stocklines_seq,
                 nullable=False, primary_key=True)
-    name = Column(String(30), nullable=False, unique=True,
+    name = Column(String(30), nullable=False,
                   doc="User-visible name of this stockline")
     location = Column(String(20), nullable=False,
                       doc="Used for grouping stocklines together in the UI")
@@ -1649,6 +1649,8 @@ class StockLine(Base, Logged):
         "stocktype.")
     # capacity and pullthru can't both be non-null at the same time
     __table_args__ = (
+        UniqueConstraint("name", "location",
+                         name="avoid_stockline_ui_ambiguity"),
         CheckConstraint(
             "linetype='regular' OR linetype='display' "
             "OR linetype='continuous'",

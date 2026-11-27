@@ -1899,10 +1899,11 @@ def stockline_regular(request, info, s):
                     return HttpResponseRedirect(s.get_absolute_url())
                 except sqlalchemy.exc.IntegrityError:
                     td.s.rollback()
-                    form.add_error("name", "Name already in use")
+                    form.add_error(None, "Name and location already in use")
                     messages.error(
                         request, "Could not update stock line: the name "
-                        "is already in use by another stock line")
+                        "and location are already in use by another "
+                        "stock line")
         elif request.method == 'POST' and 'submit_delete' in request.POST:
             td.s.delete(s)
             td.s.commit()

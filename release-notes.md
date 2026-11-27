@@ -6,7 +6,7 @@ Upgrade v26.x to v27
 
 What's new:
 
- * nothing yet
+ * Stock lines are now unique by (name, location) instead of solely by name.
 
 To upgrade the database:
 
@@ -24,6 +24,12 @@ DROP FUNCTION check_max_one_session_open();
 
 ALTER TABLE sessions
         ADD CONSTRAINT max_one_open_session UNIQUE NULLS NOT DISTINCT (endtime);
+
+ALTER TABLE stocklines
+	DROP CONSTRAINT stocklines_name_key;
+
+ALTER TABLE stocklines
+	ADD CONSTRAINT avoid_stockline_ui_ambiguity UNIQUE (name, location);
 
 COMMIT;
 ```

@@ -287,8 +287,9 @@ class _create_stockline_popup(user.permission_checked, ui.dismisspopup):
             user.log(f"Created stockline '{sl.logref}'")
         except IntegrityError:
             td.s.rollback()
-            ui.infopopup([f"Could not create stock line '{self.namefield.f}'; "
-                          "there is a stock line with that name already."],
+            ui.infopopup([f"Could not create stock line '{self.namefield.f}' "
+                          f"in location '{self.locfield.f}'; there is a "
+                          "stock line with that name and location already."],
                          title="Error")
             return
         self.dismiss()
@@ -494,15 +495,16 @@ class modify(user.permission_checked, ui.dismisspopup):
 
         try:
             stockline.name = self.namefield.f
+            stockline.location = self.locfield.f
             td.s.flush()
         except IntegrityError:
             ui.infopopup(
                 [f"There is already another stock line called "
-                 f"'{self.namefield.f}'. You can't give this stock line "
-                 f"the same name."])
+                 f"'{self.namefield.f}' in location '{self.locfield.f}'. "
+                 f"You can't give this stock line the same name and "
+                 f"location."], title="Error")
             td.s.rollback()
             return
-        stockline.location = self.locfield.f
         if stockline.linetype == "regular":
             stockline.department = self.deptfield.read()
         try:
