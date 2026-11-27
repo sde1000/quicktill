@@ -1,3 +1,13 @@
+quicktill (26.16) stable; urgency=low
+
+  * New release 26.16
+
+  * Fix for compatibility with sqlalchemy-2.1
+
+  * Remove accidental debug output from jsonfoodorder plugin
+
+ -- Stephen Early <steve@assorted.org.uk>  Fri, 27 Nov 2026 11:19:52 +0000
+
 quicktill (26.15) stable; urgency=low
 
   * New release 26.15
